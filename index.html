@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b5d">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Defesa Civil SP | Ocorrências</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17212b;background:#f2f5f8}
+*{box-sizing:border-box}body{margin:0}header{background:#123b5d;color:white;padding:18px 16px}
+header h1{font-size:1.2rem;margin:0 0 4px}header p{margin:0;font-size:.9rem;opacity:.9}
+main{max-width:900px;margin:auto;padding:14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button,.tab{border:0;border-radius:9px;padding:11px 14px;font-weight:650;background:#dce6ef;color:#123b5d}
+button.primary,.tab.active{background:#123b5d;color:white}button.danger{background:#8d2020;color:white}
+.panel{background:white;border-radius:13px;padding:15px;margin:12px 0;box-shadow:0 1px 5px #00000010}
+h2{font-size:1.05rem;margin:0 0 12px;color:#123b5d}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:.86rem;font-weight:650;margin:0 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c7d0d9;border-radius:8px;font:inherit;background:white}
+textarea{min-height:85px} .full{grid-column:1/-1}.checks{display:flex;flex-wrap:wrap;gap:12px}
+.check{display:flex;align-items:center;gap:6px;font-size:.9rem}.check input{width:auto}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item{border:1px solid #dce3e9;border-radius:10px;padding:12px;margin:9px 0}
+.item strong{display:block}.muted{color:#5d6a75;font-size:.86rem}
+small.note{display:block;color:#5d6a75;line-height:1.4;margin-top:10px}
+#status{padding:8px 12px;background:#e8f0f6;border-radius:8px;font-size:.85rem;margin:10px 0}
+.hidden{display:none}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{padding:10px}}
+@media print{header,.tabs,.actions,#status,.no-print{display:none!important}body{background:white}.panel{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>DEFESA CIVIL — SÃO PAULO</h1><p>Cadastro e acompanhamento de ocorrências • Protótipo local</p></header>
+<main>
+<div id="status">Carregando armazenamento local…</div>
+<div class="tabs no-print">
+<button class="tab active" data-tab="form">Nova ocorrência</button>
+<button class="tab" data-tab="list">Arquivo de ocorrências</button>
+</div>
+<section id="form">
+<form id="occForm">
+<div class="panel"><h2>Identificação da ocorrência</h2><div class="grid">
+<div><label>Número / protocolo</label><input id="protocol" placeholder="Gerado ao salvar"></div>
+<div><label>Data</label><input id="date" type="date" required></div>
+<div><label>Horário</label><input id="time" type="time"></div>
+<div><label>Natureza</label><select id="nature"><option>Incêndio</option><option>Alagamento</option><option>Enchente</option><option>Deslizamento</option><option>Risco estrutural</option><option>Queda de árvore</option><option>Desabamento</option><option>Vistoria preventiva</option><option>Outros</option></select></div>
+<div class="full"><label>Descrição / providências</label><textarea id="description"></textarea></div>
+</div></div>
+<div class="panel"><h2>Responsável e endereço</h2><div class="grid">
+<div><label>Nome completo</label><input id="responsible" required></div>
+<div><label>Telefone</label><input id="phone" type="tel"></div>
+<div><label>RG ou CPF</label><input id="document"></div>
+<div><label>Logradouro</label><input id="street" required></div>
+<div><label>Número</label><input id="number"></div>
+<div><label>Complemento</label><input id="complement"></div>
+<div><label>Bairro</label><input id="neighborhood"></div>
+<div><label>Referência</label><input id="reference"></div>
+</div></div>
+<div class="panel"><h2>Pessoas no imóvel / local</h2><div class="grid">
+<div><label>Número de moradores</label><input id="residentsCount" type="number" min="0" value="0"></div>
+<div><label>Pessoas presentes</label><input id="presentCount" type="number" min="0" value="0"></div>
+<div><label>Crianças</label><input id="children" type="number" min="0" value="0"></div>
+<div><label>Idosos</label><input id="elderly" type="number" min="0" value="0"></div>
+<div><label>Pessoas com deficiência / mobilidade reduzida</label><input id="mobility" type="number" min="0" value="0"></div>
+<div class="full"><label>Identificação dos moradores (nome, idade e documento, se necessário)</label><textarea id="people"></textarea></div>
+</div></div>
+<div class="panel"><h2>Agentes e veículos</h2><div class="grid">
+<div><label>Agentes / matrículas</label><textarea id="agents"></textarea></div>
+<div><label>Órgão, prefixo e identificação dos veículos</label><textarea id="vehicles"></textarea></div>
+</div></div>
+<div class="panel"><h2>Fotos</h2><label>Adicionar fotografias</label><input id="photos" type="file" accept="image/*" capture="environment" multiple>
+<small class="note">As imagens selecionadas ficam armazenadas neste navegador/dispositivo junto com o registro. Evite fotografar documentos ou pessoas sem necessidade e autorização.</small>
+<div id="photoPreview" class="muted"></div></div>
+<div class="actions no-print"><button class="primary" type="submit">Salvar ocorrência</button><button type="button" id="clear">Limpar formulário</button></div>
+</form>
+</section>
+<section id="list" class="hidden">
+<div class="panel"><h2>Arquivo local</h2><div class="muted">Registros salvos neste tablet e neste navegador.</div><div id="records"></div></div>
+<div class="panel no-print"><h2>Backup</h2><div class="actions"><button id="export">Exportar dados (JSON)</button><label class="tab">Importar backup <input id="import" type="file" accept="application/json" hidden></label></div>
+<small class="note">Guarde o backup em local protegido. A exportação pode conter dados pessoais sensíveis.</small></div>
+</section>
+</main>
+<script>
+const DB='defesacivilsp_local_v1', STORE='occurrences'; let db, selectedPhotos=[];
+const $=id=>document.getElementById(id);
+function status(t){$('status').textContent=t}
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function all(){return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result.sort((a,b)=>b.created-a.created));r.onerror=()=>rej(r.error)})}
+function put(v){return new Promise((res,rej)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(v);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function del(id){return new Promise((res,rej)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function val(id){return $(id).value}
+const fields=['protocol','date','time','nature','description','responsible','phone','document','street','number','complement','neighborhood','reference','residentsCount','presentCount','children','elderly','mobility','people','agents','vehicles'];
+$('date').value=new Date().toISOString().slice(0,10);
+$('photos').addEventListener('change',async e=>{selectedPhotos=[];for(const f of e.target.files){selectedPhotos.push({name:f.name,type:f.type,data:await fileData(f)})}$('photoPreview').textContent=selectedPhotos.length+' foto(s) selecionada(s).'});
+function fileData(f){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+$('occForm').addEventListener('submit',async e=>{e.preventDefault();let o={};fields.forEach(k=>o[k]=val(k));o.id=crypto.randomUUID();o.protocol=o.protocol||('DCSP-'+new Date().toISOString().replace(/\D/g,'').slice(0,14));o.created=Date.now();o.photos=selectedPhotos;o.emailStatus='Não enviado';await put(o);$('protocol').value=o.protocol;status('Ocorrência salva no armazenamento local deste tablet.');e.target.reset();$('date').value=new Date().toISOString().slice(0,10);selectedPhotos=[];$('photoPreview').textContent='';render();switchTab('list')});
+$('clear').onclick=()=>{if(confirm('Limpar os campos?')){$('occForm').reset();$('date').value=new Date().toISOString().slice(0,10);selectedPhotos=[];$('photoPreview').textContent=''}};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function render(){let arr=await all();$('records').innerHTML=arr.length?arr.map(o=>`<div class="item"><strong>${esc(o.protocol)} — ${esc(o.nature)}</strong><div>${esc(o.date)} ${esc(o.time)} • ${esc(o.responsible)}</div><div class="muted">${esc(o.street)}, ${esc(o.number)} — ${esc(o.neighborhood)}</div><div class="muted">${(o.photos||[]).length} foto(s) • ${esc(o.emailStatus)}</div><div class="actions no-print"><button onclick="report('${o.id}')">Abrir relatório / PDF</button><button onclick="sendMail('${o.id}')">Preparar e-mail</button><button class="danger" onclick="removeRecord('${o.id}')">Excluir</button></div></div>`).join(''):'<p class="muted">Nenhuma ocorrência cadastrada.</p>'}
+window.removeRecord=async id=>{if(confirm('Excluir definitivamente este registro deste tablet?')){await del(id);render()}};
+window.report=async id=>{let o=(await all()).find(x=>x.id===id);if(!o)return;let w=window.open('','_blank');if(!w){alert('Permita janelas pop-up para gerar o relatório.');return}let photos=(o.photos||[]).map(p=>`<p><img style="max-width:100%;max-height:400px" src="${p.data}"></p>`).join('');w.document.write(`<html><meta charset="utf-8"><title>Relatório ${esc(o.protocol)}</title><style>body{font:14px Arial;margin:30px;color:#17212b}h1{color:#123b5d;font-size:20px}h2{font-size:16px;border-bottom:1px solid #bbb;padding-bottom:5px}p{white-space:pre-wrap}</style><h1>PREFEITURA DE SÃO PAULO — DEFESA CIVIL</h1><h2>Relatório de ocorrência: ${esc(o.protocol)}</h2><p><b>Data/hora:</b> ${esc(o.date)} ${esc(o.time)}</p><p><b>Natureza:</b> ${esc(o.nature)}</p><p><b>Responsável:</b> ${esc(o.responsible)} • ${esc(o.phone)}</p><p><b>Documento:</b> ${esc(o.document)}</p><p><b>Endereço:</b> ${esc(o.street)}, ${esc(o.number)}, ${esc(o.complement)}, ${esc(o.neighborhood)}. Referência: ${esc(o.reference)}</p><h2>Pessoas</h2><p>Moradores: ${esc(o.residentsCount)} • Presentes: ${esc(o.presentCount)} • Crianças: ${esc(o.children)} • Idosos: ${esc(o.elderly)} • Mobilidade reduzida/PCD: ${esc(o.mobility)}</p><p>${esc(o.people)}</p><h2>Agentes e veículos</h2><p><b>Agentes:</b> ${esc(o.agents)}</p><p><b>Veículos:</b> ${esc(o.vehicles)}</p><h2>Descrição / providências</h2><p>${esc(o.description)}</p><h2>Fotografias</h2>${photos}<p style="margin-top:35px">__________________________________<br>Responsável pelo registro</p><script>window.onload=()=>window.print()<\/script></html>`);w.document.close()};
+window.sendMail=async id=>{let o=(await all()).find(x=>x.id===id);if(!o)return;let subject=encodeURIComponent('Relatório Defesa Civil SP - '+o.protocol);let body=encodeURIComponent('Segue referência da ocorrência '+o.protocol+'. Gere/anexe o PDF do relatório antes de enviar.');location.href='mailto:lucioasouza@prefeitura.sp.gov.br?subject='+subject+'&body='+body;alert('O Gmail ou aplicativo de e-mail será aberto. Anexe o PDF gerado e confira os destinatários antes de enviar. O anexo não é incluído automaticamente.')};
+$('export').onclick=async()=>{let data=await all();let blob=new Blob([JSON.stringify(data)],{type:'application/json'});download(blob,'backup_defesa_civil_sp.json')};
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+$('import').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let a=JSON.parse(await f.text());if(!Array.isArray(a))throw 0;for(let o of a)await put(o);status('Backup importado.');render()}catch{alert('Arquivo de backup inválido.')}e.target.value=''};
+function switchTab(t){$('form').classList.toggle('hidden',t!=='form');$('list').classList.toggle('hidden',t!=='list');document.querySelectorAll('.tab[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='list')render()}
+document.querySelectorAll('.tab[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+(async()=>{try{db=await openDB();status('Armazenamento local pronto. Registros permanecem neste navegador/dispositivo.');render();if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});}catch(e){status('Não foi possível iniciar o armazenamento local neste navegador.')}})();
+</script>
+</body></html>

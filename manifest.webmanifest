@@ -1,0 +1,9 @@
+{
+  "name": "Defesa Civil SP - Ocorrências",
+  "short_name": "Defesa Civil SP",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2f5f8",
+  "theme_color": "#123b5d",
+  "description": "Protótipo local de cadastro de ocorrências da Defesa Civil."
+}
