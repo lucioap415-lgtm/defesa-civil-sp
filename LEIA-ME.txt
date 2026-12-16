@@ -19,5 +19,5 @@ IMPORTANTE
 Esta versão guarda os dados em IndexedDB no próprio navegador/aparelho. Não há sincronização entre dispositivos.
 Exportar backup JSON regularmente. Não use dados pessoais reais ou registros operacionais nesta versão.
 O slogan apresentado é uma frase de identificação visual sugerida, não uma declaração de identidade oficial.
-O emblema é uma arte ilustrativa original, não o brasão/logotipo oficial da Prefeitura ou da Defesa Civil.
+O ícone da capa foi substituído pela imagem da Defesa Civil Brasil fornecida pelo usuário.
 Para dados reais compartilhados, será necessário implantar backend, autenticação individual, regras de acesso, armazenamento seguro, backups e política de retenção. Não publique chaves secretas no GitHub.

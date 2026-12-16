@@ -32,7 +32,7 @@ footer{text-align:center;color:#667582;font-size:.8rem;padding:18px}
 <body>
 <header>
  <div class="brand">
-  <img src="icon-192.png" alt="Emblema ilustrativo do aplicativo">
+  <img src="icon-192.png" alt="Emblema Defesa Civil Brasil fornecido pelo usuário">
   <div><h1>DEFESA CIVIL — SÃO PAULO</h1><p>Defesa Civil: somos todos nós!</p><p style="font-size:.75rem;margin-top:4px">Gestão e histórico de ocorrências</p></div>
  </div>
 </header>
@@ -95,7 +95,7 @@ footer{text-align:center;color:#667582;font-size:.8rem;padding:18px}
 <div class="panel"><h2>Backup e restauração</h2><p>Exporte periodicamente os registros para um arquivo e guarde-o em local protegido. O arquivo pode conter dados pessoais.</p>
 <div class="actions"><button class="primary" id="export">Exportar backup JSON</button><label class="tab">Importar backup JSON <input id="import" type="file" accept="application/json" hidden></label></div>
 </div>
-<div class="panel"><h2>Instalar na tela inicial / área de trabalho</h2><p>Em navegadores compatíveis, use o botão abaixo. Se ele não aparecer, abra o menu do navegador e escolha <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.</p><div class="actions"><button class="primary" id="installBtn" disabled>Instalar aplicativo</button></div><small class="note">No computador, o Chrome ou Edge pode criar um atalho na área de trabalho. No Android, use “Instalar app” ou “Adicionar à tela inicial”.</small></div>
+<div class="panel"><h2>Instalar na tela inicial / área de trabalho</h2><p>Em navegadores compatíveis, use o botão abaixo. Se ele não aparecer, abra o menu do navegador e escolha <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.</p><div class="actions"><button class="primary" id="installBtn">Instalar aplicativo / adicionar à tela inicial</button></div><small class="note">No computador, o Chrome ou Edge pode criar um atalho na área de trabalho. No Android, use “Instalar app” ou “Adicionar à tela inicial”.</small></div>
 <div class="panel"><h2>Próxima etapa: banco compartilhado</h2><p>A integração com Supabase ainda não está configurada. Para que agentes em aparelhos diferentes vejam os mesmos registros, será necessário criar o projeto, configurar autenticação, regras de acesso e armazenamento seguro. Não coloque chaves secretas neste repositório público do GitHub.</p></div>
 </section>
 </main>
@@ -130,8 +130,28 @@ window.report=async id=>{let o=(await all()).find(x=>x.id===id);if(!o)return;let
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
 $('export').onclick=async()=>{let data=await all();download(new Blob([JSON.stringify(data)],{type:'application/json'}),'backup_defesa_civil_sp.json')};
 $('import').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let a=JSON.parse(await f.text());if(!Array.isArray(a))throw 0;for(let o of a)if(o&&o.id)await put(o);status('Backup importado neste aparelho.');render()}catch{alert('Arquivo de backup inválido.')}e.target.value=''};
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').disabled=false});
-$('installBtn').onclick=async()=>{if(!deferredPrompt){alert('Use o menu do navegador e escolha Instalar aplicativo ou Adicionar à tela inicial.');return}deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').disabled=true};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;status('Aplicativo pronto para instalação. Use o botão Instalar aplicativo.')});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;status('Aplicativo instalado com sucesso neste aparelho.')});
+$('installBtn').onclick=async()=>{
+ if(deferredPrompt){
+   deferredPrompt.prompt();
+   const choice=await deferredPrompt.userChoice;
+   deferredPrompt=null;
+   if(choice && choice.outcome==='accepted') status('Instalação iniciada. Siga a confirmação do navegador.');
+   else status('Instalação não concluída. Você pode tentar novamente pelo menu do navegador.');
+   return;
+ }
+ const ua=navigator.userAgent||'';
+ let msg='Este navegador não disponibilizou a instalação automática.\n\n';
+ if(/Android/i.test(ua)){
+   msg+='No Android: abra o menu ⋮ do Chrome e escolha “Instalar app” ou “Adicionar à tela inicial”. Se não aparecer, atualize a página e tente novamente.';
+ }else if(/iPhone|iPad|iPod/i.test(ua)){
+   msg+='No iPhone/iPad: abra no Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”.';
+ }else{
+   msg+='No computador: no Chrome ou Edge, abra o menu ⋮ e escolha “Instalar Defesa Civil SP” ou “Aplicativos > Instalar este site como aplicativo”. Também pode aparecer um ícone de instalação na barra de endereço.';
+ }
+ alert(msg);
+};
 (async()=>{try{db=await openDB();status('Armazenamento local iniciado. Este aparelho ainda não compartilha registros com os demais.');render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});}catch(e){status('Não foi possível iniciar o armazenamento neste navegador.')}})();
 </script>
 </body></html>
