@@ -1,0 +1,23 @@
+DEFESA CIVIL SP — PROTÓTIPO PWA V2
+
+CONTEÚDO
+- index.html: aplicativo
+- manifest.webmanifest: nome, cores e ícones para instalação
+- sw.js: cache do aplicativo para abertura posterior/offline
+- icon-192.png e icon-512.png: ícone ilustrativo do aplicativo
+
+INSTALAÇÃO NO GITHUB PAGES
+1. Abra o repositório GitHub.
+2. Envie/substitua TODOS os arquivos desta pasta na raiz do repositório.
+3. Faça Commit changes.
+4. Aguarde a publicação do GitHub Pages.
+5. Abra o endereço do aplicativo em Chrome/Edge.
+6. No computador, use o ícone Instalar na barra do navegador ou menu > Instalar aplicativo.
+   No Android, menu ⋮ > Instalar app / Adicionar à tela inicial.
+
+IMPORTANTE
+Esta versão guarda os dados em IndexedDB no próprio navegador/aparelho. Não há sincronização entre dispositivos.
+Exportar backup JSON regularmente. Não use dados pessoais reais ou registros operacionais nesta versão.
+O slogan apresentado é uma frase de identificação visual sugerida, não uma declaração de identidade oficial.
+O emblema é uma arte ilustrativa original, não o brasão/logotipo oficial da Prefeitura ou da Defesa Civil.
+Para dados reais compartilhados, será necessário implantar backend, autenticação individual, regras de acesso, armazenamento seguro, backups e política de retenção. Não publique chaves secretas no GitHub.
